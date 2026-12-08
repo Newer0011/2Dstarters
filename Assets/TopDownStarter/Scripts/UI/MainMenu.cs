@@ -5,7 +5,7 @@ namespace TopDownStarter
 {
     public class MainMenu : MonoBehaviour
     {
-        [SerializeField] private string firstSceneName = "TopDown_Meadow";
+        [SerializeField] private string firstSceneName = "TopDown_TestFeild1";
         [SerializeField] private AudioClip clickSound;
 
         public void PlayGame()

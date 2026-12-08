@@ -43,6 +43,11 @@ namespace TopDownStarter
         public void AddGems(int amount)
         {
             gems = gems + amount;
+            if (gems > 9)
+            {
+             Debug.Log("You have collected all the gems!");
+               SceneLoader.Instance.LoadScene("WIN^^");
+            }
         }
 
         public void RememberCollected(string gemName)

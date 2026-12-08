@@ -16,7 +16,7 @@ namespace TopDownStarter
         public KeyCode grabKey = KeyCode.E;
         private FixedJoint2D crateJoint;
         private Rigidbody2D playerRb;
-
+        private bool isWalled;
         private Rigidbody2D body;
         private Vector2 moveInput;
 
@@ -89,9 +89,21 @@ namespace TopDownStarter
             body.linearVelocity = moveInput * moveSpeed;
         }
 
-        private void OnCollisionEnter2D(Collision2D collision)
+        private void OnCollisionStay2D(Collision2D collision)
         {
-            
+            if (collision.gameObject.CompareTag("Wall"))
+            {
+                isWalled = true;
+            }
+            else
+            {
+                isWalled = false;
+            }
+
+            if (isWalled == true)
+            {
+                body.linearVelocity = Vector2.zero;
+            }
         }
     }
 }
