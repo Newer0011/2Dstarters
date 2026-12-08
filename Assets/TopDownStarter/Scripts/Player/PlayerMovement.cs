@@ -10,6 +10,8 @@ namespace TopDownStarter
     {
         [SerializeField] private float moveSpeed = 4f;
         [SerializeField] private InputActionReference moveAction;
+        [SerializeField] private InputActionReference pushAction;
+
 
         private Rigidbody2D body;
         private Vector2 moveInput;
@@ -22,11 +24,13 @@ namespace TopDownStarter
         private void OnEnable()
         {
             moveAction.action.Enable();
+            pushAction.action.Enable();
         }
 
         private void OnDisable()
         {
             moveAction.action.Disable();
+            pushAction.action.Disable();
             // Stop when switched off, or the body would keep sliding.
             if (body != null)
             {
@@ -51,6 +55,11 @@ namespace TopDownStarter
         private void FixedUpdate()
         {
             body.linearVelocity = moveInput * moveSpeed;
+        }
+
+        private void OnCollisionEnter2D(Collision2D collision)
+        {
+            
         }
     }
 }
