@@ -10,8 +10,12 @@ namespace TopDownStarter
     {
         [SerializeField] private float moveSpeed = 4f;
         [SerializeField] private InputActionReference moveAction;
-        [SerializeField] private InputActionReference pushAction;
-
+        //[SerializeField] private InputActionReference pushAction;
+        public float grabDistance = 1f;
+        public LayerMask pushableLayer;
+        public KeyCode grabKey = KeyCode.E;
+        private FixedJoint2D crateJoint;
+        private Rigidbody2D playerRb;
 
         private Rigidbody2D body;
         private Vector2 moveInput;
@@ -24,20 +28,23 @@ namespace TopDownStarter
         private void OnEnable()
         {
             moveAction.action.Enable();
-            pushAction.action.Enable();
+            //pushAction.action.Enable();
         }
 
         private void OnDisable()
         {
             moveAction.action.Disable();
-            pushAction.action.Disable();
+            //pushAction.action.Disable();
             // Stop when switched off, or the body would keep sliding.
             if (body != null)
             {
                 body.linearVelocity = Vector2.zero;
             }
         }
-
+        void Start()
+        {
+            playerRb = GetComponent<Rigidbody2D>();
+        }
         private void Update()
         {
             moveInput = moveAction.action.ReadValue<Vector2>();
@@ -48,6 +55,31 @@ namespace TopDownStarter
             if (moveInput.magnitude > 1f)
             {
                 moveInput = moveInput.normalized;
+            }
+            // Press and hold the grab key to attach
+            if (Input.GetKeyDown(grabKey))
+            {
+                // Cast a short ray in the direction the player is facing
+                Vector2 direction = transform.localScale.x > 0 ? Vector2.right :
+    Vector2.left;
+                RaycastHit2D hit = Physics2D.Raycast(transform.position, direction,
+    grabDistance, pushableLayer);
+                if (hit.collider != null)
+                {
+                    crateJoint = hit.collider.GetComponent<FixedJoint2D>();
+                    if (crateJoint != null)
+                    {
+                        crateJoint.enabled = true;
+                        crateJoint.connectedBody = playerRb;
+                    }
+                }
+            }
+            // Release the key to detach
+            if (Input.GetKeyUp(grabKey) && crateJoint != null)
+            {
+                crateJoint.connectedBody = null;
+                crateJoint.enabled = false;
+                crateJoint = null;
             }
         }
 
